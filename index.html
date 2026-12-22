@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HunarLink — Clients aur Freelancers ko Jodne Wali Website</title>
+<meta name="description" content="HunarLink par video editing, AI videos, graphic design, photo editing, website development aur digital marketing ke hunarmand freelancers se rabta karein. Roman Urdu aur English mein asaan rehnumai.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HunarLink">
+<meta property="og:title" content="HunarLink — Clients aur Freelancers ko Jodne Wali Website">
+<meta property="og:description" content="Video editing, AI videos, design, photo editing, website aur marketing — hunar yahan milta hai, kaam yahan banta hai.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#080B1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101B3D'/%3E%3Cpolyline points='8,40 20,24 30,40 42,24 56,40' fill='none' stroke='%2322D3EE' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080B1A; --bg2:#101B3D; --blue:#168BFF; --violet:#8B5CF6; --cyan:#22D3EE;
+  --ink:#FFFFFF; --soft:#AAB4CC; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --grad:linear-gradient(92deg,var(--blue),var(--violet) 55%,var(--cyan));
+  --radius:18px; --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;line-height:1.18;letter-spacing:-.01em}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zig{display:block;width:120px;height:14px;margin:14px 0 0}
+.zig polyline{fill:none;stroke:url(#zigGrad);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;
+  font-family:Manrope,sans-serif;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 32px rgba(22,139,255,.35)}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(139,92,246,.45)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.10)}
+.btn-wa{background:#1FA855;color:#fff;box-shadow:0 10px 28px rgba(31,168,85,.30)}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateX(4px)}
+.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.22),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(22,139,255,.16),transparent 60%),
+  radial-gradient(700px 500px at 60% 110%,rgba(34,211,238,.10),transparent 60%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.orb1{width:420px;height:420px;background:#168BFF;top:-140px;right:-80px}
+.orb2{width:340px;height:340px;background:#8B5CF6;top:44%;left:-150px;animation-delay:-8s}
+.orb3{width:260px;height:260px;background:#22D3EE;bottom:-110px;right:22%;animation-delay:-14s;opacity:.32}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.12)}}
+header.nav{position:sticky;top:0;z-index:50;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+header.nav.scrolled{background:rgba(8,11,26,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;min-height:70px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:21px;color:#fff}
+.logo:hover{text-decoration:none}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,var(--bg2),#1a2a63);
+  border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.logo-mark svg{width:26px;height:16px}
+.logo-mark polyline{fill:none;stroke:var(--cyan);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{color:var(--soft);font-weight:600;font-size:15px;padding:10px 13px;border-radius:10px;position:relative}
+nav.main a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.06)}
+nav.main a.active{color:#fff}
+nav.main a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:var(--grad)}
+.nav-cta{margin-left:8px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);cursor:pointer;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:2.6px auto;border-radius:2px;transition:.3s}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:10px 20px 18px;background:rgba(8,11,26,.97);border-bottom:1px solid var(--line)}
+.mobile-menu a{color:var(--ink);font-weight:600;padding:13px 10px;border-radius:10px;min-height:46px}
+.mobile-menu a:hover{background:rgba(255,255,255,.06);text-decoration:none}
+.mobile-menu.open{display:flex}
+.hero{padding:74px 0 64px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:600;
+  color:#cfe6ff;background:rgba(22,139,255,.12);border:1px solid rgba(22,139,255,.35)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;margin:20px 0 6px}
+.hero .lead{color:var(--soft);font-size:18px;max-width:560px;margin-top:14px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.searchbar{margin-top:30px;display:flex;gap:10px;max-width:560px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px;padding:6px;backdrop-filter:blur(10px)}
+.searchbar input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:15px;padding:0 16px;font-family:inherit}
+.searchbar input::placeholder{color:#7d89a8}
+.searchbar input:focus{outline:none}
+.searchbar button{flex:none}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{font-size:13.5px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.03)}
+.chip b{color:#fff}
+.stage{position:relative;min-height:440px;perspective:1100px}
+.globe{position:absolute;inset:0;margin:auto;width:min(430px,88%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(34,211,238,.30),rgba(22,139,255,.12) 45%,rgba(16,27,61,.25) 72%);
+  border:1px solid rgba(34,211,238,.35);box-shadow:0 0 90px rgba(22,139,255,.28),inset 0 0 70px rgba(22,139,255,.22);
+  animation:floaty 7s ease-in-out infinite}
+.globe svg{position:absolute;inset:0;width:100%;height:100%}
+.globe .mer{fill:none;stroke:rgba(140,210,255,.35);stroke-width:1}
+.orbit{position:absolute;inset:0;margin:auto;width:min(520px,100%);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(139,92,246,.45);animation:spin 46s linear infinite}
+.orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.orbit i:nth-child(1){top:-6px;left:50%}.orbit i:nth-child(2){bottom:12%;left:4%;background:var(--violet);box-shadow:0 0 16px var(--violet)}
+.orbit i:nth-child(3){bottom:12%;right:4%;background:var(--blue);box-shadow:0 0 16px var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.dash{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotateX(6deg) rotateY(-9deg);
+  width:min(360px,86%);background:rgba(13,20,48,.78);border:1px solid rgba(255,255,255,.16);border-radius:20px;
+  backdrop-filter:blur(16px);box-shadow:0 34px 80px rgba(0,0,0,.55);padding:20px}
+.dash-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dash-head span{font-family:Manrope,sans-serif;font-weight:700;font-size:14px;margin-left:6px}
+.dash-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);margin-bottom:10px}
+.dash-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,rgba(22,139,255,.35),rgba(139,92,246,.35))}
+.dash-ic svg{width:20px;height:20px;stroke:#cfe6ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dash-row b{font-size:14px;display:block;line-height:1.3}
+.dash-row small{color:var(--soft);font-size:12.5px}
+.dash-tag{margin-left:auto;font-size:11.5px;font-weight:700;color:#0b2b1a;background:#3ddc84;border-radius:999px;padding:3px 10px;flex:none}
+.float-card{position:absolute;background:rgba(13,20,48,.82);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  backdrop-filter:blur(14px);padding:13px 16px;box-shadow:0 22px 50px rgba(0,0,0,.5);animation:floaty 6.5s ease-in-out infinite}
+.float-card b{font-family:Manrope,sans-serif;font-size:14.5px;display:block}
+.float-card small{color:var(--soft);font-size:12.5px}
+.fc1{top:2%;left:0}.fc2{bottom:3%;right:0;animation-delay:-3s}
+section.block{padding:66px 0}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .zig{margin-left:auto;margin-right:auto}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.sec-head p{color:var(--soft);margin-top:14px;font-size:16.5px}
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  backdrop-filter:blur(10px);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;position:relative}
+.card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45);box-shadow:0 22px 46px rgba(0,0,0,.42)}
+a.card{color:inherit;display:block}
+a.card:hover{text-decoration:none}
+.card-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;
+  background:linear-gradient(140deg,rgba(22,139,255,.30),rgba(139,92,246,.30));border:1px solid rgba(255,255,255,.14)}
+.card-ic svg{width:27px;height:27px;stroke:#d9ecff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.card .more{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-weight:700;font-size:14.5px;color:var(--cyan)}
+.card .more .arr{transition:transform .25s}
+.card:hover .more .arr{transform:translateX(4px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.02em;color:#cfe6ff;background:rgba(22,139,255,.14);
+  border:1px solid rgba(22,139,255,.32);border-radius:999px;padding:4px 11px}
+.tag.gray{color:var(--soft);background:rgba(255,255,255,.05);border-color:var(--line)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.flow::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;
+  background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 16px);opacity:.55}
+.step{text-align:center;padding:0 6px;position:relative}
+.step-num{width:54px;height:54px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+  font-family:Manrope,sans-serif;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(140deg,var(--bg2),#1d2f6e);
+  border:1px solid rgba(34,211,238,.5);box-shadow:0 0 0 6px rgba(8,11,26,.9),0 0 26px rgba(22,139,255,.4)}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{color:var(--soft);font-size:13.5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.shield-box{display:grid;place-items:center;padding:44px 20px;border-radius:24px;position:relative;overflow:hidden;
+  background:radial-gradient(420px 300px at 50% 20%,rgba(139,92,246,.28),transparent 65%),var(--card);border:1px solid var(--line)}
+.shield-box svg{width:min(210px,60%);filter:drop-shadow(0 18px 40px rgba(22,139,255,.45));animation:floaty 7s ease-in-out infinite}
+.check-list{list-style:none;margin-top:20px;display:grid;gap:13px}
+.check-list li{display:flex;gap:12px;color:var(--soft);font-size:15.5px}
+.check-list b{color:#fff}
+.check-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:2px;
+  background:linear-gradient(140deg,var(--blue),var(--violet))}
+.check-ic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cta-band{border-radius:26px;padding:52px 40px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,rgba(22,139,255,.22),rgba(139,92,246,.22) 55%,rgba(34,211,238,.16));
+  border:1px solid rgba(139,92,246,.4)}
+.cta-band h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.cta-band p{color:#d6deef;max-width:600px;margin:14px auto 28px}
+.cta-band .zig{margin:16px auto 0}
+.page-head{padding:58px 0 10px}
+.crumbs{font-size:13.5px;color:var(--soft);margin-bottom:16px}
+.crumbs a{color:var(--soft)}
+.page-head h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;max-width:820px}
+.page-head .lead{color:var(--soft);font-size:17.5px;max-width:760px;margin-top:16px}
+.prose{max-width:780px}
+.prose h2{font-size:25px;font-weight:800;margin:38px 0 12px}
+.prose h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+.prose p{color:#ccd5ea;margin-bottom:15px;font-size:16.5px}
+.prose ul{margin:0 0 18px 20px;color:#ccd5ea}
+.prose li{margin-bottom:8px}
+.updated{color:var(--soft);font-size:14px;margin-top:10px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:13px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;
+  background:none;border:0;color:#fff;font-family:Manrope,sans-serif;font-weight:700;font-size:16.5px;
+  padding:19px 22px;cursor:pointer;min-height:58px}
+.faq-q .pm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(22,139,255,.16);border:1px solid rgba(22,139,255,.4);font-size:18px;transition:transform .3s}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--soft);font-size:15.5px}
+.faq-item.open .faq-a{display:block}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;backdrop-filter:blur(10px)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:13px;color:#fff;font-family:inherit;font-size:15.5px;padding:13px 15px;min-height:50px}
+.field textarea{min-height:130px;resize:vertical}
+.field select option{background:var(--bg2)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.form-note{color:var(--soft);font-size:13.5px;margin-top:14px}
+.contact-card{display:flex;gap:16px;align-items:flex-start}
+.contact-card h3{margin-bottom:4px}
+.big-link{font-family:Manrope,sans-serif;font-weight:800;font-size:18px;color:#fff;word-break:break-all}
+.big-link:hover{color:var(--cyan);text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:70px;background:rgba(10,14,34,.65);backdrop-filter:blur(10px)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:38px;padding:56px 0 40px}
+.foot-grid p{color:var(--soft);font-size:14.5px;margin-top:14px;max-width:320px}
+.foot-grid h4{font-size:15px;font-weight:800;margin-bottom:16px}
+.foot-grid ul{list-style:none;display:grid;gap:4px}
+.foot-grid ul a{color:var(--soft);font-size:14.5px;display:inline-block;padding:5px 0;min-height:32px}
+.foot-grid ul a:hover{color:#fff;text-decoration:none}
+.foot-bottom{border-top:1px solid var(--line);padding:20px 0 calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--soft);font-size:13.5px}
+.cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:80;max-width:430px;background:rgba(13,20,48,.94);border:1px solid rgba(139,92,246,.45);
+  border-radius:18px;padding:17px 19px;backdrop-filter:blur(16px);box-shadow:0 26px 60px rgba(0,0,0,.55);display:none}
+.cookie.show{display:block}
+.cookie p{color:#d6deef;font-size:14.5px;margin-bottom:15px}
+.cookie-btns{display:flex;flex-wrap:wrap;gap:11px}
+.cookie .btn{min-height:44px;padding:10px 20px;font-size:14px}
+.reveal.in{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .stage{min-height:420px;max-width:560px;margin:0 auto;width:100%}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr);gap:30px 16px}
+  .flow::before{display:none}
+  .split{grid-template-columns:1fr;gap:34px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav.main,.nav-cta{display:none}
+  .burger{display:grid}
+  .hero{padding:48px 0 44px}
+  section.block{padding:48px 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .searchbar{flex-direction:column;border-radius:20px;padding:10px}
+  .searchbar input{padding:12px 10px;min-height:46px}
+  .searchbar button{justify-content:center}
+  .fc1{left:-2px}.fc2{right:-2px}
+  .stage{min-height:400px}
+  .cta-band{padding:40px 22px}
+  .form-card{padding:24px 20px}
+  .foot-grid{grid-template-columns:1fr;gap:28px;padding:44px 0 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="zigGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#168BFF"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+</linearGradient></defs></svg>
+<div class="bg-fx" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<header class="nav" id="topNav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#/" aria-label="HunarLink home">
+      <span class="logo-mark"><svg viewBox="0 0 30 18"><polyline points="2,13 8,5 14,13 20,5 28,13"/></svg></span>
+      Hunar<span class="grad-text">Link</span>
+    </a>
+    <nav class="main" aria-label="Main navigation" id="mainNav">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/services" data-route="services">Services</a>
+      <a href="#/blog" data-route="blog">Blog</a>
+      <a href="#/about" data-route="about">About</a>
+      <a href="#/faq" data-route="faq">FAQ</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://wa.me/923058545286?text=Assalamualaikum!%20Mujhe%20HunarLink%20par%20kaam%20karwana%20hai." target="_blank" rel="noopener">Kaam Shuru Karein <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Menu kholein" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#/">Home</a><a href="#/services">Services</a><a href="#/blog">Blog</a>
+    <a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a>
+    <a href="https://wa.me/923058545286" target="_blank" rel="noopener">WhatsApp par Rabta</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#/"><span class="logo-mark"><svg viewBox="0 0 30 18"><polyline points="2,13 8,5 14,13 20,5 28,13"/></svg></span>Hunar<span class="grad-text">Link</span></a>
+        <p>Clients aur freelancers ko jodne wali website. Hunar yahan milta hai, kaam yahan banta hai — Roman Urdu aur asaan English mein.</p>
+      </div>
+      <div><h4>Services</h4><ul id="footServices"></ul></div>
+      <div><h4>Website</h4><ul>
+        <li><a href="#/about">About Us</a></li>
+        <li><a href="#/blog">Blog / Guides</a></li>
+        <li><a href="#/faq">FAQ</a></li>
+        <li><a href="#/contact">Contact Us</a></li>
+      </ul></div>
+      <div><h4>Policies</h4><ul>
+        <li><a href="#/privacy">Privacy Policy</a></li>
+        <li><a href="#/terms">Terms of Service</a></li>
+        <li><a href="#/cookies">Cookie Policy</a></li>
+        <li><a href="#/disclaimer">Disclaimer</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HunarLink. Tamam haqooq mehfooz hain.</span>
+      <span><a href="mailto:Khalidaibc2@gmail.com">Khalidaibc2@gmail.com</a> · <a href="https://wa.me/923058545286" target="_blank" rel="noopener">WhatsApp: 0305 8545286</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p><b>Cookies ka istemal:</b> Ye website bunyadi kaam ke liye zaroori cookies istemal karti hai. Agar ishteharat chalein to Google AdSense ki cookies bhi istemal ho sakti hain. Tafseel <a href="#/cookies">Cookie Policy</a> mein parhein.</p>
+  <div class="cookie-btns">
+    <button class="btn btn-primary" id="cookieAll">Sab Qubool Karein</button>
+    <button class="btn btn-ghost" id="cookieEssential">Sirf Zaroori</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+var WA = "https://wa.me/923058545286";
+var EMAIL = "Khalidaibc2@gmail.com";
+function waLink(text){ return WA + "?text=" + encodeURIComponent(text); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var ZIG = '<svg class="zig" viewBox="0 0 120 14" aria-hidden="true"><polyline points="2,11 17,3 32,11 47,3 62,11 77,3 92,11 118,3"/></svg>';
+var ICONS = {
+  video:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10.5 21 7v10l-5-3.5"/><path d="M8.5 9.5v5l4.5-2.5z"/></svg>',
+  photo:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>',
+  ai:'<svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  design:'<svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8M12 18v3"/><path d="M9.5 11.5 7.5 13l2 1.5M14.5 11.5l2 1.5-2 1.5"/></svg>',
+  marketing:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/><path d="M4 6l6-3 5 4 5-4"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.4 2.4 2.1 4.1 4.5 4.5l1.3-1.3 2.7 1.3c-.3 1.5-1.6 2.6-3.1 2.6C9.6 16.6 6.4 13.4 6.4 8.6c0-1.5 1.1-2.8 2.6-3.1l1.3 2.7z" transform="scale(.94) translate(.8,.8)"/></svg>'
+};
+
+var SERVICES = [
+{slug:"video-editing",icon:"video",name:"Video Editing",tagline:"YouTube, Reels aur Shorts ke liye saaf suthri editing",
+intro:"Raw footage ko dekhne layak video banana hi asal hunar hai. Video Editing service mein cuts, zooms, captions, background music, sound safai aur thumbnail tak — sab kuch shamil ho sakta hai. Chahe aap ka channel naya ho ya purana, achi editing viewer ko video ke aakhir tak rokhti hai, aur yahi watch-time channel ko barhata hai.",
+includes:["Long videos (YouTube) aur short-form (Reels, Shorts, TikTok) dono","Ghalat takes aur khamoshi wale hisse kaat kar tez flow","Auto captions aur highlighted words wale subtitles","Background music aur sound effects ki munasib mixing","Color correction taake video saaf aur professional lage","Thumbnail design alag se ya package mein"],
+process:[["Footage bhejein","Apni raw files aur reference video ka link dein ke style samajh aaye."],["Pehla cut","Editor pehla version banata hai, aap notes dete hain."],["Polish","Captions, music aur color ke saath final shape di jati hai."],["Delivery","Upload-ready file milti hai, title aur description ki tajweez ke saath agar package mein ho."]],
+priceNote:"Qeemat video ki lambai aur editing ki mushkil par hoti hai. Shorts aam tor par long video se saste hote hain. Mahina package lene par per-video cost kam ho jati hai. Apni video ki tafseel WhatsApp par bhejein, qeemat aur time wahi tay ho jayega.",
+faqs:[["Kya editor meri purani videos jaisa style rakhega?","Ji, reference link dene se editor aap ke channel ka style — fonts, colors, pace — match kar sakta hai."],["Files kaise bhejun?","Google Drive ya WeTransfer ka link WhatsApp par bhej dein. Bari files ke liye yahi sab se asaan tareeqa hai."]]},
+{slug:"photo-editing",icon:"photo",name:"Photo Editing",tagline:"Natural, saaf aur professional photos",
+intro:"Achi photo aadha kaam khud kar deti hai. Photo Editing mein rang durust karna, roshni theek karna, background safai aur product photos ko dukaan ke qabil banana shamil hai. Maqsad chehra badalna nahi, balkay photo ko waisa dikhana hai jaisi wo asal mein thi — bas zyada saaf aur pur-kashish.",
+includes:["Color correction aur natural skin tones","Product photos: background safai aur shadow","Purani ya dhundli photos ki behtari","Social media ke liye size aur crop","Batch editing — ek saath bohat si photos","Original quality barqarar, koi zyada filter nahi"],
+process:[["Photos bhejein","Original files bhejein, screenshot nahi, taake quality bachi rahe."],["Sample","Pehle ek photo sample ke tor par edit hoti hai."],["Batch","Pasand aane par baqi photos usi style mein hoti hain."],["Delivery","High-resolution files milti hain, print aur web dono ke liye."]],
+priceNote:"Qeemat per photo ya batch par hoti hai. Zyada photos hon to per-photo rate kam ho jata hai. Photos ki tadaad WhatsApp par batayein, rate wahi mil jayega.",
+faqs:[["Kya chehra badal jayega?","Nahi. Acha editor pehchan aur natural texture barqarar rakhta hai, sirf roshni aur rang theek karta hai."],["Kitni photos ek saath ho sakti hain?","Batch mein darjanon photos ho sakti hain. Rabta karte waqt tadaad saaf batayein."]]},
+{slug:"ai-videos",icon:"ai",name:"AI Videos",tagline:"Product ke liye chhoti, tez aur yaad rehne wali AI video ads",
+intro:"Aaj kal customer pehle video dekhta hai, phir kharidta hai. AI Videos service mein aap ke product ya service ke liye 15 se 60 second ki aisi video banti hai jo Facebook, Instagram, TikTok aur YouTube Shorts par chal sake. Script, voice, scenes aur captions — sab ek hi package mein milta hai, taake aap ko alag alag logon ke peeche na bhagna pare.",
+includes:["Product ke hisaab se short script aur hook (pehle 3 second mein tawajjo)","AI scenes ya product footage ki editing, dono options","Urdu, Roman Urdu ya English voice-over","Captions/subtitles jo bina awaz ke bhi samajh aayein","Vertical (9:16) aur square (1:1) dono sizes","Ek revision round taake final video aap ki pasand ki ho"],
+process:[["Brief","Aap product ki photo, price aur khaas baat batate hain. Usi par script ka khaka banta hai."],["Script approval","Video banne se pehle script aap ko dikhaya jata hai, taake baad mein bari tabdeeli na karni pare."],["Production","Scenes, voice aur music jod kar pehla draft tayyar hota hai."],["Delivery","Final video tamam sizes mein milti hai, saath mein caption aur hashtags ki tajweez bhi."]],
+priceNote:"Aam tor par ek short ad ki qeemat kaam ki lambai aur scenes par hoti hai. Apna budget aur product WhatsApp par batayein, usi range mein package ban jayega.",
+faqs:[["Kya mujhe camera ke samne aana parega?","Nahi. AI scenes aur product photos se poori video ban sakti hai. Agar aap chahen to apni footage bhi de sakte hain."],["Video kitne din mein milegi?","Aksar 2 se 4 din mein pehla draft mil jata hai. Kaam shuru honay se pehle time confirm kar lein."]]},
+{slug:"graphic-design",icon:"design",name:"Graphic Design",tagline:"Logo, thumbnail, poster — pehli nazar mein asar",
+intro:"Design wo pehli cheez hai jo customer dekhta hai. Ek saaf logo, parhne layak thumbnail aur munazzam poster aap ke kaam ko professional banata hai. Is service mein brand identity se le kar social media posts tak har qisam ka design banta hai, print aur screen dono ke liye sahi size mein.",
+includes:["Logo design mukhtalif concepts ke saath","YouTube thumbnails jo click karwayein","Social media posts, banners aur ad creatives","Business card, flyer aur poster (print-ready)","Brand colors aur fonts ki rehnumai","Source files (AI/PSD) agar package mein shamil hon"],
+process:[["Brief","Business ka naam, rang pasand aur misaal wale designs share karein."],["Concepts","Designer 2-3 mukhtalif khake dikhata hai."],["Revision","Pasandeeda concept ko aap ki hidayat par behtar kiya jata hai."],["Files","PNG, JPG aur zaroorat par source file milti hai."]],
+priceNote:"Ek thumbnail aur poori brand identity ki qeemat mein bara farq hota hai. Rabta karte waqt saaf batayein ke kya chahiye aur kitni designs, taake sahi qeemat mile.",
+faqs:[["Kitni revisions milti hain?","Aam tor par 2 revisions shamil hoti hain. Package tay karte waqt confirm kar lein."],["Kya design mera apna hoga?","Payment ke baad final design aap ke istemal ke liye hota hai. Source file chahiye to pehle se tay kar lein."]]},
+{slug:"website-development",icon:"web",name:"Website Development",tagline:"Business website jo phone par bhi tez khule",
+intro:"Aaj har customer pehle Google par dekhta hai. Ek saaf, tez aur mobile-friendly website aap ke business ko bharosa deti hai aur WhatsApp par orders laati hai. Is service mein landing page se le kar mukammal business website aur online store tak sab banta hai, asaan alfaaz mein samjhaya hua — koi technical uljhan nahi.",
+includes:["Business website: Home, Services, About, Contact pages","Mobile-first design jo har screen par theek dikhe","WhatsApp chat button aur contact form","Google par nazar aane ke liye bunyadi SEO setup","Online store (products, cart, order form) agar chahiye","Launch ke baad chhoti tabdeeliyon ki rehnumai"],
+process:[["Requirement","Business, pages aur misaal wali websites par baat hoti hai."],["Design","Pehle home page ka design dikhaya jata hai."],["Build","Tamam pages, forms aur buttons jod diye jate hain."],["Launch","Website live hoti hai aur aap ko chalana sikhaya jata hai."]],
+priceNote:"Ek page ki landing site aur mukammal store ki qeemat alag hoti hai. Domain aur hosting ka kharcha aam tor par alag hota hai — pehle se pooch lein.",
+faqs:[["Domain aur hosting kya hai?","Domain aap ki website ka naam hai (maslan aapkadukaan.com) aur hosting wo jagah jahan website rehti hai. Dono set karne mein madad mil sakti hai."],["Kya main khud text badal sakunga?","Agar aap chahen to aisi website banti hai jahan aap asani se text aur photos badal saken. Ye baat shuru mein tay kar lein."]]},
+{slug:"digital-marketing",icon:"marketing",name:"Digital Marketing",tagline:"Posts, ads aur growth — bina andazay ke",
+intro:"Sirf post kar dena marketing nahi hoti. Digital Marketing mein aap ke page ke liye content calendar, captions, hashtags aur ad campaigns chalte hain, aur har haftay bataya jata hai ke kya chala aur kya nahi. Chhote business ke liye ye sab se sasta aur tez tareeqa hai naye customers tak pohanchne ka.",
+includes:["Mahinay bhar ka content calendar","Posts aur reels ke captions Urdu/English mein","Facebook aur Instagram ad setup aur audience targeting","Page ki profile, cover aur highlights ki safai","Haftawar report: reach, clicks aur messages","Comment aur inbox jawab ki rehnumai"],
+process:[["Audit","Pehle page ki mojooda halat dekhi jati hai — kya theek hai, kya nahi."],["Plan","Content ke mauzu aur ad budget ka plan banta hai."],["Execution","Posts schedule hoti hain, ads chalte hain."],["Report","Har haftay numbers ke saath report milti hai taake faisla andazay se na ho."]],
+priceNote:"Ad ka budget alag hota hai aur service ki fees alag. Dono ko mila kar na samjhein — rabta karte waqt saaf pooch lein ke fees mein kya shamil hai.",
+faqs:[["Kitne budget se ad shuru ho sakta hai?","Chhote test ke liye rozana ke chand sau rupay se bhi shuruaat ho sakti hai. Pehle test, phir jo chale us par zyada kharch."],["Kya followers ki guarantee milti hai?","Jo guarantee de, us se bachein. Asal marketing mein results waqt aur content par hote hain, jaadu par nahi."]]}
+];
+
+var ARTICLES = [
+{slug:"freelancing-shuruaat-guide",title:"Freelancing ki shuruaat: pehla client kahan se milega?",category:"Freelancing Guide",read:6,
+excerpt:"Skill hai lekin client nahi? Ye guide batati hai ke pehla kaam kahan se milta hai, profile kaise banti hai aur pehli qeemat kya rakhni chahiye.",
+sections:[
+["Pehle ek skill, phir sab kuch",["Sab se aam ghalti ye hai ke naya freelancer ek saath paanch services likh deta hai: video editing bhi, design bhi, writing bhi. Client ko aisa banda chahiye jo ek kaam mein mahir ho. Ek skill chunein, usi mein 10-15 achay samples banayein, aur profile par sirf wahi dikhayein. Jab pehle clients aa jayein, tab services barhayein.","Sample banane ke liye client ka intezar na karein. Apne pasandeeda channel ki video dobara edit karein, kisi dukaan ka poster apne tor par banayein, ya apni hi photos edit karke pehle/baad ka farq dikhayein. Ye samples hi aap ki pehchan hain."]],
+["Profile jo client ko rok le",["Profile mein teen cheezein lazmi hain: saaf title (maslan 'YouTube Video Editor — Captions aur Thumbnails'), kaam ke samples, aur asaan alfaaz mein ye ke aap client ke liye kya kar sakte hain. 'Main mehnati hun' likhne se kaam nahi milta; 'Main aap ki 10 minute ki video ko captions ke saath 2 din mein edit kar dunga' likhne se milta hai.","Apna sheher aur rabta number bhi likhein. Bohat se clients pehle WhatsApp par baat karke tasalli karna chahte hain. Jo profile adhoori hoti hai, client usay chor kar aglay par chala jata hai."]],
+["Pehli qeemat kya rakhein?",["Pehle 2-3 kaam munasib qeemat par karein, muft mein nahi. Muft kaam ki qadar nahi hoti aur review bhi aksar nahi milta. Apni qeemat is hisaab se rakhein ke kaam mein kitne ghante lagenge, phir us par apna per-ghanta rate lagayein. Shuru mein rate kam hoga, har achay review ke saath barhta jayega.","Har kaam ke baad client se review zaroor mangein. Teen achay reviews ke baad aap ki profile khud bolne lagti hai aur proposals par jawab milna asaan ho jata hai."]],
+["Roz ka nizam",["Freelancing mein kamyabi roz ke chhote nizam se aati hai: subah nayi jobs dekhein, 3-5 achay proposals bhejein, aur purane clients ko kabhi kabhar yaad dilayein ke aap available hain. Ek din mein sab nahi hota, lekin 30 din ka ye nizam pehla client lazmi laata hai."]]]},
+{slug:"acha-proposal-kaise-likhein",title:"Acha proposal kaise likhein jo client ko jawab dene par majboor kare",category:"Freelancing Guide",read:5,
+excerpt:"Copy-paste proposal koi nahi parhta. Ye article batata hai ke 6-8 lines ka aisa proposal kaise likha jaye jo seedha client ki problem par baat kare.",
+sections:[
+["Pehli line hi sab kuch hai",["Client ke paas darjanon proposals hote hain aur wo har ek ki pehli line parh kar faisla karta hai. 'Dear Sir, I am expert' se shuru karne wala proposal wahi ruk jata hai. Is ke bajaye client ke kaam ka zikr karein: 'Aap ki cooking channel ki videos dekhi, captions lagne se watch-time barhega — main ye kar sakta hun.'","Is ek line se client ko lagta hai ke aap ne us ka kaam dekha hai, aur yahi farq aap ko baqion se alag karta hai."]],
+["Proposal ka dhacha",["Acha proposal chaar hisso mein hota hai. Pehle client ki problem apne alfaaz mein, phir aap ka hal do lines mein, phir saboot — pehle kiya hua aisa kaam ya sample ka link — aur aakhir mein saaf qeemat aur time. Is se zyada lamba proposal client nahi parhta.","Qeemat hamesha saaf likhein. 'Budget ke hisaab se ho jayega' likhne se client ko lagta hai ke aap khud nahi jante. Saaf qeemat aur saaf time bharosa banata hai, chahe qeemat thodi zyada hi kyun na ho."]],
+["Aam ghaltiyan",["Har job par wahi copy-paste text bhejna, apni tareefon ke pul bandhna, aur client ke sawal ka jawab na dena — ye teen ghaltiyan sab se aam hain. Job ki tafseel ghour se parhein; agar client ne koi khaas shart likhi hai to proposal mein us ka jawab lazmi dein.","Aakhir mein ek sawal pooch lein, maslan 'Kya aap chahte hain pehle ek sample bana kar dikhaun?' Sawal client ko jawab dene ki wajah deta hai, aur jawab se hi baat cheet shuru hoti hai."]]]},
+{slug:"client-freelancer-hire-guide",title:"Client ke liye guide: sahi freelancer kaise hire karein?",category:"Client Guide",read:5,
+excerpt:"Galat hire waqt aur paisa dono zaya karta hai. Kaam batane se le kar payment tak, har step par kya dekhna chahiye — saaf aur asaan guide.",
+sections:[
+["Kaam ki tafseel saaf batayein",["Achi tafseel mein chaar cheezein hoti hain: kya kaam hai, kya deliver hoga, deadline kya hai, aur budget kitna hai. Jitni saaf tafseel hogi, utna hi sahi banda milega. 'Video edit karni hai' kehne par har qisam ke log aa jayenge; '10 minute ki YouTube video, captions ke saath, 3 din mein' kehne par sirf wohi aayega jo kar sakta hai.","Budget chhupane se faida nahi hota. Budget batane se wo log khud alag ho jate hain jin ki qeemat aap ki range se bahar hai, aur aap ka waqt bachta hai."]],
+["Banda parakhne ka tareeqa",["Sab se sasta option hamesha behtareen nahi hota. Dekhein ke freelancer ne aap ke kaam ko samjha hai ya copy-paste jawab bheja hai. Samples dekhein, purane reviews parhein, aur chat mein ek do sawal pooch kar jawab ki raftaar aur lehja check karein. Jo banda baat cheet mein saaf hai, kaam mein bhi aam tor par saaf hota hai.","Bare kaam se pehle chhota test kaam dein. Ek thumbnail, ek short video, ek page — chhote kaam se quality aur waqt ki pabandi dono pata chal jati hai."]],
+["Payment aur delivery",["Kaam shuru honay se pehle qeemat, deadline aur revisions ki tadaad chat mein likh kar tay kar lein. Bari raqam ho to hisso mein payment karein: kuch advance, baqi delivery par. Final files milne ke baad review zaroor dein — aap ka review aglay client ki madad karta hai aur achay freelancer ko aage barhata hai."]]]},
+{slug:"video-editing-se-kamai",title:"Video editing se kamai: skill se pehle client tak ka safar",category:"Skill Guide",read:6,
+excerpt:"Har YouTuber ko editor chahiye. Ye article batata hai ke editing seekh kar pehla client kaise milta hai aur rate kaise barhta hai.",
+sections:[
+["Editing ki demand kyun hai?",["Har roz hazaron nayi videos upload hoti hain, aur har creator ko waqt bachane wala editor chahiye. Short-form video — Reels, Shorts, TikTok — ne is demand ko aur barha diya hai, kyunki ek hi creator ko haftay mein kai videos chahiye hoti hain. Yahi wajah hai ke video editing naye freelancers ke liye sab se tez shuruaat wali skills mein se hai."]],
+["Seekhna kahan se shuru karein?",["Pehle ek software pakrein — phone par CapCut, computer par Premiere Pro ya DaVinci Resolve. Teen cheezein pehle seekhein: saaf cuts, captions, aur music ki mixing. Ye teen aa jayein to aap bikne ke qabil hain. Effects aur transitions baad mein aate hain; client pehle saaf aur tez video mangta hai.","Seekhne ke saath samples banayein. Kisi bhi raw video ko edit karke pehle aur baad ka farq dikhayein. Client ko degree nahi, sample chahiye hota hai."]],
+["Rate kaise barhta hai?",["Shuru mein per-video qeemat rakhein, phir mahinay ka package pesh karein — maslan haftay ki 4 videos ek fixed raqam mein. Package se client ko bhi asani hoti hai aur aap ki aamdani bhi pakki hoti hai. Har khush client se review lein aur usi review ko aglay proposal mein istemal karein.","Ek khaas maharat bhi banayein: sirf cooking channels, sirf podcast clips, ya sirf product ads. Khaas maharat wale editor ki qeemat aam editor se zyada hoti hai, kyunki client ko lagta hai ye banda mere kaam ko samajhta hai."]]]},
+{slug:"online-kaam-mein-dhoka-se-bachein",title:"Online kaam mein dhokay se kaise bachein? Client aur freelancer dono ke liye",category:"Safety Guide",read:5,
+excerpt:"Advance payment, jaali screenshot aur 'pehle paisay bhejo' wale jaal — online kaam ke aam dhokay aur un se bachne ke asaan usool.",
+sections:[
+["Freelancer ke liye khatray",["Sab se aam jaal ye hai: client kehta hai pehle registration ya security ke paisay bhejo, phir kaam milega. Asal client kabhi freelancer se paisay nahi mangta. Dusra jaal jaali payment screenshot hai — hamesha apne account mein raqam check karein, screenshot par bharosa na karein.","Bara kaam ho to hisso mein payment tay karein aur pehla hissa milne par kaam shuru karein. Final files tab bhejein jab tay shuda raqam mil jaye; pehle watermark wala preview bhej sakte hain."]],
+["Client ke liye khatray",["Jo freelancer poori raqam advance mange aur sample dikhane se katraye, us se ehtiyaat karein. Pehle chhota test kaam dein, phir bara. Baat cheet hamesha likh kar karein taake record rahe; jo banda sirf call par sab tay karne par zor de aur likhne se katraye, us ki wajah poochein.","Bohat sasti qeemat bhi nishani ho sakti hai. Jo kaam sab Rs 10,000 mein kar rahe hain, wo Rs 1,000 mein karne ka wada karne wala ya to kaam nahi karega ya copy-paste dega."]],
+["Sunehray usool",["Har cheez likh kar tay karein: qeemat, deadline, kya deliver hoga. Payment ka saboot sambhal kar rakhein. Aur yaad rakhein — jo deal hadd se zyada achi lage, wo aam tor par sach nahi hoti. Thoda sa sabr aur thodi si tehqeeq dono taraf ke paisay bachati hai."]]]},
+{slug:"ai-tools-freelancer-2026",title:"AI tools ke daur mein freelancer: dushman ya dost?",category:"Skill Guide",read:5,
+excerpt:"AI ne kaam badal diya hai, khatam nahi kiya. Kaun si skills ab bhi bikti hain aur AI ko apna assistant kaise banayein — seedhi baat.",
+sections:[
+["Kya badla hai?",["AI ab captions khud lagata hai, background khud saaf karta hai aur pehla draft khud likh deta hai. Is ka matlab hai ke sirf 'button dabane' wala kaam sasta ho gaya hai. Lekin jo kaam samajh, pasand aur faislay ka hai — kaun sa cut acha lagega, kaun si line client ko rokegi, design mein kya jach raha hai — wo ab bhi insaan ka hai."]],
+["AI ko assistant banayein",["Samajhdar freelancer AI se larta nahi, usay kaam par lagata hai. Captions AI se, script ka pehla khaka AI se, photo ki safai AI se — aur apna waqt us hisse par lagata hai jahan us ki pasand aur tajurba bolta hai. Is se wohi kaam aadhe waqt mein hota hai aur qeemat bhi behtar milti hai, kyunki client ko natija chahiye, mehnat ki kahani nahi.","Client ko saaf batayein ke aap AI tools istemal karte hain aur final quality ki zimmedari aap ki hai. Shaffafiyat bharosa banati hai."]],
+["Aane wale waqt ki skills",["Video ads, short-form content, Urdu voice-over ke saath AI scenes, aur chhote business ke liye mukammal package — ye wo kaam hain jin ki demand barh rahi hai. Ek skill mein maharat aur AI ki raftaar, ye jodi aaj ke freelancer ki sab se bari taqat hai."]]]}
+];
+
+var FAQS = [
+["Ye website kya hai?","HunarLink clients aur freelancers ko jodne wali website hai. Yahan video editing, AI videos, graphic design, photo editing, website development aur digital marketing ki services ki tafseel, guides aur rabta maloomat milti hain. Kaam karwana ho ya freelancer ke tor par judna ho, rabta WhatsApp ya email se hota hai."],
+["Kaam karwana hai, kahan se shuru karun?","Services page par apni zaroorat wali service kholein, tafseel parhein, phir WhatsApp button dabakar apne kaam ki tafseel bhejein. Qeemat, deadline aur delivery wahi chat mein likh kar tay ho jati hai."],
+["Rabta karne ke paisay lagte hain?","Nahi, rabta karna aur qeemat poochna bilkul muft hai. Aap sirf us kaam ki payment karte hain jo aap tay karke karwayein."],
+["Freelancer ke tor par kaise judun?","WhatsApp ya email par apna naam, skill, sheher, rate aur kaam ke samples bhejein. Agar aap ki skill hamari categories se milti hai to client ki zaroorat par aap se rabta kiya jayega."],
+["Payment kaise hoti hai?","Payment client aur freelancer aapas mein tay karte hain — bank transfer, Easypaisa, JazzCash ya jo tareeqa dono ko suit kare. Website payment nahi leti, is liye hamesha likh kar tay karein aur saboot sambhalein."],
+["Qeemat pehle se kyun nahi likhi?","Har kaam alag hota hai: 30 second ki video aur 15 minute ki video ki qeemat ek nahi ho sakti. Is liye qeemat kaam ki tafseel dekh kar di jati hai, taake aap ko sahi aur saaf rate mile, andaza nahi."],
+["Kaam kitne din mein milega?","Ye service aur kaam ke size par hai. Aam tor par short video ya design 2 se 4 din mein tayyar ho jata hai. Kaam shuru honay se pehle deadline chat mein likh kar confirm ki jati hai."],
+["Kya main client aur freelancer dono ban sakta hun?","Ji bilkul. Aap apna kaam bhi karwa sakte hain aur apni skill ke samples bhej kar freelancer ke tor par bhi jud sakte hain."],
+["Meri maloomat kaun dekh sakta hai?","Jo maloomat aap WhatsApp ya email par bhejte hain wo sirf rabte aur kaam ke liye istemal hoti hai. Tafseel Privacy Policy mein hai."],
+["Masla ho jaye to rabta kaise karun?","Contact page par WhatsApp number aur email diya gaya hai. Apna naam aur masla saaf likh kar bhejein taake jawab mil sake."]
+];
+
+var ABOUT = [
+["Hum kya karte hain",["HunarLink ek saada se khayal par bani hai: Pakistan mein hazaron hunarmand log hain jinhein kaam chahiye, aur hazaron chhote business hain jinhein video, design, website aur marketing ka kaam karwana hai — lekin dono ek dusre ko dhundh nahi pate. Hum ne darmiyan ki deewar gira di hai.","Yahan aap ko chhe service categories ki mukammal tafseel milti hai — video editing, photo editing, AI videos, graphic design, website development aur digital marketing — saath mein freelancing ki guides jo client aur freelancer dono ke kaam aati hain. Kaam shuru karna ho to ek WhatsApp message hi kaafi hai."]],
+["Hamara usool",["Saaf baat, saaf qeemat. Hum chahte hain ke har kaam ki tafseel wazeh ho, qeemat aur deadline pehle se likh kar tay ho, aur koi jaali wada na kiya jaye. Isi liye website par safety guides aur freelancing ki rehnumai bhi shaya ki jati hai, taake naya banda bhi dhokay se bach kar aage barh sake.","Roman Urdu aur asaan English ka istemal bhi isi usool ka hissa hai: baat usi zuban mein jo sab samjhein."]],
+["Kis ke liye hai ye jagah?",["Video editors, graphic designers, photo editors, website banane walay, social media chalane walay aur AI video banane walay freelancers ke liye. Aur un dukaan-daron, YouTubers aur chhote business ke liye jinhein ye kaam karwana hai lekin bharosay wala banda nahi milta.","Chahe aap pehla client dhundh rahe hon ya pehla freelancer — shuruaat yahin se hoti hai."]]];
+
+var POLICIES = {
+privacy:{title:"Privacy Policy",updated:"22 December 2026",sections:[
+["Hum kya maloomat jama karte hain",["Ye website bunyadi tor par maloomati hai: yahan account banana ya form bhar kar data jama karna lazmi nahi. Jab aap WhatsApp ya email par rabta karte hain to aap ka naam, number/email aur message hamaray paas pohanchta hai taake aap ko jawab diya ja sake aur kaam tay ho sake.","Contact page ka form aap ke apne WhatsApp ya email app ko kholta hai; message seedha aap ki taraf se bheja jata hai, website par mehfooz nahi hota."]],
+["Maloomat ka istemal",["Aap ki maloomat sirf is liye istemal hoti hai ke aap ke sawal ka jawab diya ja sake, kaam ki tafseel tay ho aur delivery ho sake. Hum aap ki zaati maloomat kisi teesri party ko farokht nahi karte aur na hi baghair ijazat kisi aur maqsad ke liye istemal karte hain."]],
+["Cookies aur ads",["Ye website Google AdSense ke zariye ishteharat dikha sakti hai. Google aur us ke partners cookies istemal karke aap ki pichli visits ki bunyad par ishteharat dikha sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, aur Google ki Ads Settings se personalized ads bhi band kiye ja sakte hain.","Teesri party ke ishtehari networks bhi cookies istemal kar sakte hain. Un ki privacy policies un ki apni websites par parhi ja sakti hain. Mazeed tafseel hamari Cookie Policy mein hai."]],
+["Aap ke haqooq",["Agar aap chahte hain ke rabte ke doran di gayi aap ki maloomat delete kar di jaye to Contact page se rabta karein. Hum munasib waqt mein aap ki darkhwast par amal karenge, siwaye us maloomat ke jo qanooni wajah se rakhna zaroori ho."]],
+["Tabdeeli",["Ye policy waqt ke saath behtar ki ja sakti hai. Tabdeeli honay par is page par nayi tareekh likh di jayegi. Website ka istemal jari rakhna nayi policy ki qubooliyat samjha jayega."]]]},
+terms:{title:"Terms of Service",updated:"22 December 2026",sections:[
+["Website ka maqsad",["HunarLink clients aur freelancers ko milane aur rehnumai dene ka platform hai. Kaam, qeemat, deadline aur payment client aur freelancer aapas mein tay karte hain aur usi ke zimmedar hote hain."]],
+["User ki zimmedariyan",["Rabta karte waqt jo maloomat aap dete hain wo durust honi chahiye. Kisi aur ki pehchan istemal karna, jaali samples bhejna, ya dusron ka kaam apna keh kar dikhana mana hai.","Ghair qanooni kaam karwana ya aisi service mangna jo qanoon ke khilaf ho, sakhti se mana hai. Aisi darkhwast par rabta khatam kiya ja sakta hai."]],
+["Payment aur tanazaat",["Payment ke tamam muamlat users ke darmiyan hote hain. Hum kisi payment ki zamanat nahi dete aur na hi kisi nuqsan ke zimmedar hain jo users ke aapas ke muamlay se ho. Is liye har cheez likh kar tay karein aur payment ka saboot rakhein, jaisa ke hamari safety guide mein bataya gaya hai."]],
+["Content",["Blog articles aur guides aam maloomat ke liye hain. Website ka content — text, design aur guides — baghair ijazat copy karke kahin aur shaya karna mana hai."]],
+["Zimmedari ki had",["Website 'jaisi hai' ki bunyad par di jati hai. Hum ye zamanat nahi dete ke har waqt website bila rukawat chalegi ya har user ko kaam ya client lazmi milega. Qanoon ki ijazat ki had tak, website ke istemal se honay walay kisi nuqsan ke hum zimmedar nahi honge."]],
+["Tabdeeli",["Ye sharaait waqt ke saath tabdeel ho sakti hain. Tabdeeli is page par shaya ki jayegi aur website ka istemal jari rakhna nayi sharaait ki qubooliyat samjha jayega."]]]},
+cookies:{title:"Cookie Policy",updated:"22 December 2026",sections:[
+["Cookies kya hain?",["Cookies chhoti text files hain jo website aap ke browser mein mehfooz karti hai taake aap ki pasand yaad rahe aur website theek tareeqay se chale. In se aap ki pehchan zaati tor par zahir nahi hoti."]],
+["Hum kaun si cookies istemal karte hain",["Zaroori cookies: ye website ke bunyadi kaam ke liye lazmi hain. In ke baghair kuch hisse theek kaam nahi karenge.","Ishtehari cookies: agar is website par Google AdSense ke ishteharat chalein to Google aur us ke partners cookies istemal karke aap ki pichli visits ki bunyad par ishteharat dikha sakte hain. Ye cookies sirf tab istemal hoti hain jab ishteharat faal hon, aur aap inhein band kar sakte hain jaisa ke neeche bataya gaya hai."]],
+["Aap ka control",["Website par pehli dafa aane par aap ko cookie consent ka option milta hai: aap tamam cookies qubool kar sakte hain ya sirf zaroori cookies rakh sakte hain.","Is ke ilawa aap apne browser ki settings se cookies kabhi bhi band ya delete kar sakte hain. Google ke personalized ads band karne ke liye Google Ads Settings (adssettings.google.com) istemal karein. Cookies band karne se website ke kuch hisse mutasir ho sakte hain."]],
+["Teesri party ki cookies",["Ishtehari networks aur bahar ki services apni cookies istemal kar sakti hain, jin par un ki apni privacy aur cookie policies lagu hoti hain. Hum un policies ke zimmedar nahi hain, lekin hum sirf mashhoor aur bharosay ke qabil services ke saath kaam karne ki koshish karte hain."]],
+["Tabdeeli aur rabta",["Ye policy waqt ke saath behtar ki ja sakti hai; tabdeeli honay par is page par nayi tareekh likh di jayegi. Cookies ke baray mein koi sawal ho to Contact page se rabta karein."]]]},
+disclaimer:{title:"Disclaimer",updated:"22 December 2026",sections:[
+["Aam maloomat",["Is website par mojood blog articles, guides aur service ki tafseelat sirf aam maloomat aur rehnumai ke liye hain. Ye kisi pesha warana mashwaray ka badal nahi hain. Kisi bhi faislay se pehle apni surat-e-haal ke hisaab se khud tehqeeq kar lein."]],
+["Kamai ki koi zamanat nahi",["Freelancing mein kamai skill, mehnat, waqt aur market par munhasir hoti hai. Is website par di gayi misaalein aur tajaveez kisi khaas aamdani ki zamanat nahi detin. Har shakhs ke nataij mukhtalif ho sakte hain."]],
+["Users ke muamlat",["Clients aur freelancers ke darmiyan honay walay kaam, payment aur waadon ki zimmedari unhi par hai. Website sirf milane aur rehnumai ka zariya hai. Kisi user ke amal ki zimmedari website par nahi aati."]],
+["Bahar ke links",["Website par kabhi bahar ki websites ke links ho sakte hain. Un websites ke content aur policies ki zimmedari unhi ki hai. Kisi link par click karne se pehle apni tasalli kar lein."]]]}
+};
+
+function serviceCard(s,i){
+  return '<a class="card reveal" style="transition-delay:'+(i*70)+'ms" href="#/service/'+s.slug+'">'+
+  '<div class="card-ic">'+ICONS[s.icon]+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.tagline)+'</p>'+
+  '<span class="more">Tafseel Dekhein <span class="arr">→</span></span></a>';
+}
+function articleCard(a,i){
+  return '<a class="card reveal" style="transition-delay:'+(i*70)+'ms" href="#/article/'+a.slug+'">'+
+  '<div class="meta-row"><span class="tag">'+esc(a.category)+'</span><span class="tag gray">'+a.read+' minute read</span></div>'+
+  '<h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p>'+
+  '<span class="more">Poora Article Parhein <span class="arr">→</span></span></a>';
+}
+function ctaBand(){
+  return '<section class="block"><div class="wrap"><div class="cta-band reveal">'+
+  '<h2>Kaam karwana hai ya <span class="grad-text">hunar bechna hai?</span></h2>'+ZIG+
+  '<p>Ek message se shuruaat karein. Apne kaam ya apni skill ki tafseel bhejein — qeemat, deadline aur delivery saaf likh kar tay hogi.</p>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">'+
+  '<a class="btn btn-wa" href="'+waLink("Assalamualaikum! Mujhe HunarLink par kaam karwana hai. Tafseel ye hai: ")+'" target="_blank" rel="noopener">WhatsApp par Message Karein</a>'+
+  '<a class="btn btn-ghost" href="#/services">Services Dekhein</a></div></div></div></section>';
+}
+function homePage(){
+  var steps=[["Rabta Karein","WhatsApp ya email par apne kaam ki tafseel bhejein."],
+  ["Tafseel Tay Karein","Qeemat, deadline aur kya deliver hoga — sab likh kar confirm."],
+  ["Freelancer Chunein","Samples aur rate dekh kar sahi banda final karein."],
+  ["Kaam Mukammal","Draft, revision aur final delivery tay shuda waqt par."],
+  ["Payment","Delivery ke baad tay shuda raqam, saboot ke saath."]];
+  var flow=steps.map(function(s,i){return '<div class="step reveal" style="transition-delay:'+(i*90)+'ms"><div class="step-num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';}).join("");
+  return ''+
+  '<section class="hero"><div class="wrap hero-grid"><div>'+
+    '<span class="eyebrow"><i></i> Clients aur Freelancers — Ek Hi Jagah</span>'+
+    '<h1>Hunar yahan milta hai,<br><span class="grad-text">kaam yahan banta hai.</span></h1>'+ZIG+
+    '<p class="lead">Video editing, AI videos, graphic design, photo editing, website aur digital marketing — apne kaam ke liye sahi hunarmand dhundhein, ya apni skill se kamai shuru karein. Baat Roman Urdu aur asaan English mein, koi uljhan nahi.</p>'+
+    '<form class="searchbar" id="heroSearch" role="search"><input type="search" id="heroSearchInput" placeholder="Service dhundhein — maslan video editing" aria-label="Service search karein"><button class="btn btn-primary" type="submit">Search</button></form>'+
+    '<div class="hero-ctas"><a class="btn btn-wa" href="'+waLink("Assalamualaikum! Mujhe kaam karwana hai.")+'" target="_blank" rel="noopener">Kaam Karwana Hai</a>'+
+    '<a class="btn btn-ghost" href="'+waLink("Assalamualaikum! Main freelancer hun, HunarLink se judna chahta hun. Meri skill: ")+'" target="_blank" rel="noopener">Freelancer Hun <span class="arr">→</span></a></div>'+
+    '<div class="hero-chips"><span class="chip"><b>6</b> service categories</span><span class="chip"><b>6</b> muft guides</span><span class="chip">Roman Urdu + English</span></div>'+
+  '</div>'+
+  '<div class="stage" aria-hidden="true">'+
+    '<div class="orbit"><i></i><i></i><i></i></div>'+
+    '<div class="globe"><svg viewBox="0 0 200 200"><ellipse class="mer" cx="100" cy="100" rx="98" ry="34"/><ellipse class="mer" cx="100" cy="100" rx="98" ry="68"/><ellipse class="mer" cx="100" cy="100" rx="34" ry="98"/><ellipse class="mer" cx="100" cy="100" rx="68" ry="98"/><line class="mer" x1="2" y1="100" x2="198" y2="100"/><line class="mer" x1="100" y1="2" x2="100" y2="198"/></svg></div>'+
+    '<div class="dash"><div class="dash-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>HunarLink Services</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.video+'</span><span><b>Video Editing</b><small>YouTube · Reels · Shorts</small></span><span class="dash-tag">Available</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.ai+'</span><span><b>AI Videos</b><small>Ads · Voice-over · Captions</small></span><span class="dash-tag">Available</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.design+'</span><span><b>Graphic Design</b><small>Logo · Thumbnail · Poster</small></span><span class="dash-tag">Available</span></div>'+
+    '</div>'+
+    '<div class="float-card fc1"><b>Saaf Qeemat</b><small>Pehle tay, phir kaam</small></div>'+
+    '<div class="float-card fc2"><b>WhatsApp Rabta</b><small>0305 8545286</small></div>'+
+  '</div></div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>Service <span class="grad-text">Categories</span></h2>'+ZIG+
+    '<p>Chhe categories jin ki aaj sab se zyada demand hai. Har category ki mukammal tafseel, process aur aam sawalon ke jawab andar mojood hain.</p></div>'+
+    '<div class="grid grid-3">'+SERVICES.map(serviceCard).join("")+'</div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head center reveal"><h2>Kaam Kaise <span class="grad-text">Hota Hai?</span></h2>'+ZIG+
+    '<p>Paanch asaan steps — pehle message se final payment tak, har cheez likh kar tay hoti hai.</p></div>'+
+    '<div class="flow">'+flow+'</div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap split">'+
+    '<div class="shield-box reveal"><svg viewBox="0 0 200 220" role="img" aria-label="Mehfooz muamlay ki nishani, shield aur lock"><defs><linearGradient id="shg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168BFF"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="M100 8 172 34v62c0 52-32 92-72 116C60 188 28 148 28 96V34z" fill="rgba(16,27,61,.85)" stroke="url(#shg)" stroke-width="5"/><rect x="68" y="98" width="64" height="52" rx="10" fill="none" stroke="url(#shg)" stroke-width="6"/><path d="M80 98V82a20 20 0 0 1 40 0v16" fill="none" stroke="url(#shg)" stroke-width="6"/><circle cx="100" cy="120" r="8" fill="#22D3EE"/><rect x="96" y="120" width="8" height="16" rx="4" fill="#22D3EE"/></svg></div>'+
+    '<div class="reveal"><h2 style="font-size:clamp(27px,3.4vw,38px);font-weight:800">Bharosa pehle, <span class="grad-text">kaam baad mein</span></h2>'+ZIG+
+    '<p style="color:var(--soft);margin-top:16px;font-size:16.5px">Online kaam mein sab se bari cheez bharosa hai. Isi liye HunarLink par har muamla saaf usoolon par chalta hai:</p>'+
+    '<ul class="check-list">'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Har cheez likh kar tay</b> — qeemat, deadline aur delivery chat mein confirm hoti hai.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Chhota test pehle</b> — bare kaam se pehle sample ya chhota kaam, taake quality pata chal jaye.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Hisson mein payment</b> — bari raqam advance nahi, delivery ke hisaab se.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Koi jaali wada nahi</b> — followers ya kamai ki guarantee dene walon se bachein, hamari <a href="#/article/online-kaam-mein-dhoka-se-bachein">safety guide</a> parhein.</span></li>'+
+    '</ul></div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>Guides aur <span class="grad-text">Rehnumai</span></h2>'+ZIG+
+    '<p>Freelancing ki shuruaat, acha proposal, sahi hire aur dhokay se bachao — muft, asaan zuban mein.</p></div>'+
+    '<div class="grid grid-3">'+ARTICLES.slice(0,3).map(articleCard).join("")+'</div>'+
+    '<div style="margin-top:28px" class="reveal"><a class="btn btn-ghost" href="#/blog">Tamam Guides Dekhein <span class="arr">→</span></a></div>'+
+  '</div></section>'+ ctaBand();
+}
+function servicesPage(query){
+  var list = SERVICES;
+  if(query){
+    var q = query.toLowerCase();
+    list = SERVICES.filter(function(s){ return (s.name+" "+s.tagline+" "+s.intro).toLowerCase().indexOf(q) > -1; });
+  }
+  var cards = list.length ? '<div class="grid grid-3">'+list.map(serviceCard).join("")+'</div>'
+    : '<div class="card reveal in"><h3>Ye service nahi mili</h3><p>"'+esc(query)+'" se milti julti service nahi mili. Neeche tamam categories dekhein ya WhatsApp par apni zaroorat batayein.</p><div style="margin-top:18px"><a class="btn btn-wa" href="'+waLink("Assalamualaikum! Mujhe is kaam ke liye banda chahiye: "+query)+'" target="_blank" rel="noopener">WhatsApp par Poochein</a></div></div>';
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Services</nav>'+
+  '<h1>Hamari <span class="grad-text">Services</span></h1>'+ZIG+
+  '<p class="lead">Chhe categories, har ek ki mukammal tafseel: kya shamil hai, kaam kaise hota hai, qeemat kis hisaab se banti hai aur aam sawalon ke jawab.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap">'+cards+'</div></section>'+ctaBand();
+}
+function servicePage(s){
+  var others = SERVICES.filter(function(x){return x.slug!==s.slug;}).slice(0,3);
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / <a href="#/services">Services</a> / '+esc(s.name)+'</nav>'+
+  '<div class="card-ic" style="margin-bottom:20px">'+ICONS[s.icon]+'</div>'+
+  '<h1>'+esc(s.name)+'</h1>'+ZIG+'<p class="lead">'+esc(s.tagline)+'</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><div class="prose reveal in">'+
+  '<p>'+esc(s.intro)+'</p>'+
+  '<h2>Is service mein kya shamil hai?</h2><ul>'+s.includes.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul>'+
+  '<h2>Kaam kaise hota hai?</h2>'+s.process.map(function(p,i){return '<h3>'+(i+1)+'. '+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>';}).join("")+
+  '<h2>Qeemat ke baray mein</h2><p>'+esc(s.priceNote)+'</p>'+
+  '<h2>Aam sawal</h2>'+s.faqs.map(function(f){return '<h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p>';}).join("")+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px">'+
+  '<a class="btn btn-wa" href="'+waLink("Assalamualaikum! Mujhe "+s.name+" ki service chahiye. Mere kaam ki tafseel ye hai: ")+'" target="_blank" rel="noopener">WhatsApp par '+esc(s.name)+' Mangwayein</a>'+
+  '<a class="btn btn-ghost" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(s.name+" service ke baray mein")+'">Email Karein</a></div>'+
+  '</div></div></section>'+
+  '<section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><h2>Deegar <span class="grad-text">Services</span></h2>'+ZIG+'</div>'+
+  '<div class="grid grid-3">'+others.map(serviceCard).join("")+'</div></div></section>';
+}
+function blogPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Blog</nav>'+
+  '<h1>Blog aur <span class="grad-text">Guides</span></h1>'+ZIG+
+  '<p class="lead">Freelancer hon ya client — ye guides aap ko pehla qadam, sahi qeemat aur mehfooz muamla sikhate hain. Sab kuch Roman Urdu aur asaan English mein.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div class="grid grid-3">'+ARTICLES.map(articleCard).join("")+'</div></div></section>'+ctaBand();
+}
+function articlePage(a){
+  var others = ARTICLES.filter(function(x){return x.slug!==a.slug;}).slice(0,3);
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / <a href="#/blog">Blog</a> / '+esc(a.category)+'</nav>'+
+  '<div class="meta-row"><span class="tag">'+esc(a.category)+'</span><span class="tag gray">'+a.read+' minute read</span></div>'+
+  '<h1>'+esc(a.title)+'</h1>'+ZIG+'<p class="lead">'+esc(a.excerpt)+'</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><article class="prose reveal in">'+
+  a.sections.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(p){return '<p>'+esc(p)+'</p>';}).join("");}).join("")+
+  '</article></div></section>'+
+  '<section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><h2>Aur <span class="grad-text">Guides</span></h2>'+ZIG+'</div>'+
+  '<div class="grid grid-3">'+others.map(articleCard).join("")+'</div></div></section>'+ctaBand();
+}
+
+function aboutPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / About</nav>'+
+  '<h1>About <span class="grad-text">HunarLink</span></h1>'+ZIG+
+  '<p class="lead">Clients aur freelancers ko jodne wali website — hunar yahan milta hai, kaam yahan banta hai.</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><div class="prose reveal in">'+
+  ABOUT.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(p){return '<p>'+esc(p)+'</p>';}).join("");}).join("")+
+  '</div></div></section>'+ctaBand();
+}
+function faqPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / FAQ</nav>'+
+  '<h1>Aksar Poochay Jane Walay <span class="grad-text">Sawal</span></h1>'+ZIG+
+  '<p class="lead">Jo sawal sab se zyada poochay jate hain, un ke saaf jawab. Jawab na mile to WhatsApp par pooch lein.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div style="max-width:820px">'+
+  FAQS.map(function(f,i){return '<div class="faq-item reveal" style="transition-delay:'+(i*40)+'ms"><button class="faq-q" aria-expanded="false">'+esc(f[0])+'<span class="pm">+</span></button><div class="faq-a">'+esc(f[1])+'</div></div>';}).join("")+
+  '</div></div></section>'+ctaBand();
+}
+function contactPage(){
+  var opts = SERVICES.map(function(s){return '<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>';}).join("");
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Contact</nav>'+
+  '<h1>Contact <span class="grad-text">Us</span></h1>'+ZIG+
+  '<p class="lead">Kaam karwana ho, freelancer ke tor par judna ho, ya koi sawal ho — WhatsApp sab se tez raasta hai. Email bhi kar sakte hain.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div class="split" style="align-items:start">'+
+  '<div style="display:grid;gap:20px">'+
+    '<div class="card contact-card reveal"><div class="card-ic" style="margin:0">'+ICONS.chat+'</div><div><h3>WhatsApp</h3>'+
+    '<a class="big-link" href="'+WA+'" target="_blank" rel="noopener">0305 8545286</a>'+
+    '<p style="margin-top:6px">Message karein, kaam ki tafseel bhejein, qeemat aur time wahi tay ho jayega.</p>'+
+    '<div style="margin-top:16px"><a class="btn btn-wa" href="'+waLink("Assalamualaikum! Mujhe HunarLink se rabta karna hai.")+'" target="_blank" rel="noopener">WhatsApp Kholein</a></div></div></div>'+
+    '<div class="card contact-card reveal"><div class="card-ic" style="margin:0">'+ICONS.mail+'</div><div><h3>Email</h3>'+
+    '<a class="big-link" href="mailto:'+EMAIL+'">'+EMAIL+'</a>'+
+    '<p style="margin-top:6px">Tafseeli kaam, files ya freelancer samples email par bhejein.</p></div></div>'+
+  '</div>'+
+  '<div class="form-card reveal"><h2 style="font-size:23px;font-weight:800;margin-bottom:6px">Message Likhein</h2>'+
+  '<p style="color:var(--soft);font-size:15px;margin-bottom:22px">Form bharein, button dabayein — aap ka message WhatsApp ya email mein tayyar khul jayega, bhejna aap ke haath mein hai.</p>'+
+  '<form id="contactForm">'+
+  '<div class="field"><label for="cfName">Aap ka naam</label><input id="cfName" type="text" placeholder="Maslan: Ahmed Khan" autocomplete="name"></div>'+
+  '<div class="field"><label for="cfType">Main hun</label><select id="cfType"><option>Client — kaam karwana hai</option><option>Freelancer — judna hai</option><option>Sirf sawal hai</option></select></div>'+
+  '<div class="field"><label for="cfService">Service</label><select id="cfService">'+opts+'<option>Deegar / Abhi tay nahi</option></select></div>'+
+  '<div class="field"><label for="cfMsg">Message</label><textarea id="cfMsg" placeholder="Apne kaam ya skill ki tafseel likhein..."></textarea></div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn btn-wa" id="sendWa">WhatsApp par Bhejein</button>'+
+  '<button type="button" class="btn btn-ghost" id="sendMail">Email par Bhejein</button></div>'+
+  '<p class="form-note">Form ka data website par mehfooz nahi hota — message seedha aap ke WhatsApp ya email app se jata hai.</p>'+
+  '</form></div>'+
+  '</div></div></section>';
+}
+function policyPage(p){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / '+esc(p.title)+'</nav>'+
+  '<h1>'+esc(p.title)+'</h1>'+ZIG+'<p class="updated">Aakhri tabdeeli: '+esc(p.updated)+'</p></div></section>'+
+  '<section class="block" style="padding-top:20px"><div class="wrap"><div class="prose reveal in">'+
+  p.sections.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(x){return '<p>'+esc(x)+'</p>';}).join("");}).join("")+
+  '</div></div></section>';
+}
+function notFoundPage(){
+  return '<section class="page-head"><div class="wrap"><h1>Page <span class="grad-text">Nahi Mila</span></h1>'+ZIG+
+  '<p class="lead">Jo page aap dhundh rahe hain wo yahan nahi hai. Home page se shuru karein ya services dekhein.</p>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn btn-primary" href="#/">Home Page</a><a class="btn btn-ghost" href="#/services">Services</a></div>'+
+  '</div></section>';
+}
+
+var TITLES = {
+  home:["HunarLink — Clients aur Freelancers ko Jodne Wali Website","Video editing, AI videos, graphic design, photo editing, website development aur digital marketing — hunar yahan milta hai, kaam yahan banta hai."],
+  services:["Services — HunarLink","Chhe service categories ki mukammal tafseel: video editing, photo editing, AI videos, graphic design, website development aur digital marketing."],
+  blog:["Blog aur Guides — HunarLink","Freelancing ki shuruaat, acha proposal, sahi hire aur online dhokay se bachao — muft guides Roman Urdu mein."],
+  about:["About Us — HunarLink","HunarLink clients aur freelancers ko jodti hai. Hamara usool: saaf baat, saaf qeemat, koi jaali wada nahi."],
+  faq:["FAQ — HunarLink","Aksar poochay jane walay sawalon ke saaf jawab: kaam kaise karwayein, payment kaise hoti hai, freelancer kaise judein."],
+  contact:["Contact Us — HunarLink","WhatsApp 0305 8545286 ya email Khalidaibc2@gmail.com par rabta karein. Kaam karwana ho ya judna ho, ek message se shuruaat karein."],
+  privacy:["Privacy Policy — HunarLink","HunarLink aap ki maloomat kaise istemal karti hai, cookies aur ishteharat ke baray mein tafseel."],
+  terms:["Terms of Service — HunarLink","HunarLink istemal karne ki sharaait: zimmedariyan, payment aur content ke usool."],
+  cookies:["Cookie Policy — HunarLink","Cookies kya hain, kaun si istemal hoti hain aur aap inhein kaise band kar sakte hain."],
+  disclaimer:["Disclaimer — HunarLink","Guides aam maloomat ke liye hain, kamai ki koi zamanat nahi. Tafseel parhein."]
+};
+function setMeta(key, title, desc){
+  var t = title || (TITLES[key] && TITLES[key][0]) || TITLES.home[0];
+  var d = desc || (TITLES[key] && TITLES[key][1]) || TITLES.home[1];
+  document.title = t;
+  var m = document.querySelector('meta[name="description"]'); if(m) m.setAttribute("content", d);
+  var og = document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute("content", t);
+  var od = document.querySelector('meta[property="og:description"]'); if(od) od.setAttribute("content", d);
+}
+function setActive(route){
+  var links = document.querySelectorAll("#mainNav a");
+  for(var i=0;i<links.length;i++){ links[i].classList.toggle("active", links[i].getAttribute("data-route")===route); }
+}
+var revealObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); revealObs.unobserve(e.target); } });
+},{threshold:.12}) : null;
+function initReveal(){
+  var els = document.querySelectorAll(".reveal:not(.in)");
+  if(!revealObs){ els.forEach(function(el){el.classList.add("in");}); return; }
+  els.forEach(function(el){ revealObs.observe(el); });
+}
+function render(){
+  var hash = location.hash.replace(/^#\/?/,"");
+  var parts = hash.split("/").filter(Boolean);
+  var app = document.getElementById("app");
+  var route = parts[0] || "home";
+  document.getElementById("mobileMenu").classList.remove("open");
+  document.getElementById("burger").setAttribute("aria-expanded","false");
+  if(route==="home" || route===""){ app.innerHTML = homePage(); setMeta("home"); setActive("home"); }
+  else if(route==="services"){
+    var q = "";
+    try{ q = decodeURIComponent(parts.slice(1).join("/")); }catch(e){ q = parts.slice(1).join("/"); }
+    app.innerHTML = servicesPage(q); setMeta("services"); setActive("services");
+  }
+  else if(route==="service"){
+    var s = SERVICES.filter(function(x){return x.slug===parts[1];})[0];
+    if(s){ app.innerHTML = servicePage(s); setMeta(null, s.name+" — HunarLink", s.tagline+". "+s.intro.slice(0,140)); }
+    else { app.innerHTML = notFoundPage(); setMeta(null,"Page Nahi Mila — HunarLink",""); }
+    setActive("services");
+  }
+  else if(route==="blog"){ app.innerHTML = blogPage(); setMeta("blog"); setActive("blog"); }
+  else if(route==="article"){
+    var a = ARTICLES.filter(function(x){return x.slug===parts[1];})[0];
+    if(a){ app.innerHTML = articlePage(a); setMeta(null, a.title+" — HunarLink", a.excerpt); }
+    else { app.innerHTML = notFoundPage(); setMeta(null,"Page Nahi Mila — HunarLink",""); }
+    setActive("blog");
+  }
+  else if(route==="about"){ app.innerHTML = aboutPage(); setMeta("about"); setActive("about"); }
+  else if(route==="faq"){ app.innerHTML = faqPage(); setMeta("faq"); setActive("faq"); }
+  else if(route==="contact"){ app.innerHTML = contactPage(); setMeta("contact"); setActive("contact"); }
+  else if(POLICIES[route]){ app.innerHTML = policyPage(POLICIES[route]); setMeta(route); setActive(""); }
+  else { app.innerHTML = notFoundPage(); setMeta(null,"Page Nahi Mila — HunarLink",""); setActive(""); }
+  window.scrollTo(0,0);
+  initReveal();
+  bindPage();
+}
+function bindPage(){
+  var sf = document.getElementById("heroSearch");
+  if(sf){ sf.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = document.getElementById("heroSearchInput").value.trim();
+    location.hash = v ? "#/services/"+encodeURIComponent(v) : "#/services";
+  }); }
+  var qs = document.querySelectorAll(".faq-q");
+  qs.forEach(function(btn){ btn.addEventListener("click", function(){
+    var item = btn.parentElement, open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }); });
+  function contactText(){
+    var name = document.getElementById("cfName").value.trim();
+    var type = document.getElementById("cfType").value;
+    var svc = document.getElementById("cfService").value;
+    var msg = document.getElementById("cfMsg").value.trim();
+    return "Assalamualaikum! Main "+(name||"—")+" hun ("+type+"). Service: "+svc+".\n"+(msg||"Mujhe is ke baray mein maloomat chahiye.");
+  }
+  var bw = document.getElementById("sendWa"), bm = document.getElementById("sendMail");
+  if(bw) bw.addEventListener("click", function(){ window.open(waLink(contactText()), "_blank", "noopener"); });
+  if(bm) bm.addEventListener("click", function(){
+    location.href = "mailto:"+EMAIL+"?subject="+encodeURIComponent("HunarLink — "+document.getElementById("cfService").value)+"&body="+encodeURIComponent(contactText());
+  });
+}
+document.getElementById("footServices").innerHTML = SERVICES.map(function(s){
+  return '<li><a href="#/service/'+s.slug+'">'+esc(s.name)+'</a></li>';
+}).join("");
+var burger = document.getElementById("burger"), mMenu = document.getElementById("mobileMenu");
+burger.addEventListener("click", function(){
+  var open = mMenu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+window.addEventListener("scroll", function(){
+  document.getElementById("topNav").classList.toggle("scrolled", window.scrollY > 24);
+}, {passive:true});
+var cookieBanner = document.getElementById("cookieBanner");
+setTimeout(function(){ cookieBanner.classList.add("show"); }, 900);
+function hideCookie(){ cookieBanner.classList.remove("show"); }
+document.getElementById("cookieAll").addEventListener("click", hideCookie);
+document.getElementById("cookieEssential").addEventListener("click", hideCookie);
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
